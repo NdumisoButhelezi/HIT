@@ -1,0 +1,85 @@
+@use 'variables.scss';
+@use 'z-index.scss';
+@use 'animations.scss';
+@use 'components/terminal.scss';
+@use 'components/resize-handle.scss';
+@use 'components/code.scss';
+@use 'components/editor.scss';
+@use 'components/toast.scss';
+@use 'components/hit-branding.scss';
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bolt-elements-bg-depth-1);
+}
+
+:root {
+  --gradient-opacity: 0.9;
+  
+  /* HIT App Brand Colors */
+  --hit-primary: rgba(255, 71, 87, var(--gradient-opacity)); // Electric Red - bold and energetic
+  --hit-secondary: rgba(15, 23, 42, var(--gradient-opacity)); // Deep Navy - professional and stable
+  --hit-accent: rgba(34, 197, 94, var(--gradient-opacity)); // Success Green - positive action
+  --hit-warning: rgba(251, 191, 36, var(--gradient-opacity)); // Amber - attention grabbing
+  --hit-info: rgba(59, 130, 246, var(--gradient-opacity)); // Blue - informational
+  
+  /* Legacy color mappings for compatibility */
+  --primary-color: var(--hit-primary);
+  --secondary-color: var(--hit-secondary);
+  --accent-color: var(--hit-accent);
+  
+  /* HIT Brand Gradients */
+  --hit-gradient-primary: linear-gradient(135deg, var(--hit-primary), var(--hit-accent));
+  --hit-gradient-secondary: linear-gradient(135deg, var(--hit-secondary), var(--hit-info));
+  --hit-gradient-accent: linear-gradient(135deg, var(--hit-accent), var(--hit-warning));
+}
+
+.modern-scrollbar {
+  overflow: auto;
+
+  // WebKit scrollbar styling
+  &::-webkit-scrollbar {
+    width: 2px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    // Use CSS variables for colors
+    background-color: var(--modern-scrollbar-thumb-background);
+    border-radius: 9999px; // pill shape
+    border: 2px solid transparent; // for padding-like effect
+    background-clip: content-box;
+    transition: background-color 0.2s ease-in-out; // Add transition
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    // Use CSS variable for hover color
+    background-color: var(--modern-scrollbar-thumb-backgroundHover);
+  }
+
+  // Firefox support
+  scrollbar-width: thin;
+  // Use CSS variables for Firefox colors
+  scrollbar-color: var(--modern-scrollbar-thumb-backgroundHover) transparent; // Use hover color for thumb for consistency
+}
+
+.modern-scrollbar-invert {
+  &::-webkit-scrollbar-thumb {
+    // Override with a contrasting color, e.g., primary text color with transparency
+    background-color: color-mix(in srgb, var(--bolt-elements-textPrimary), transparent 70%);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    // Darker/more opaque version on hover
+    background-color: color-mix(in srgb, var(--bolt-elements-textPrimary), transparent 50%);
+  }
+
+  // Firefox support for inverted colors
+  scrollbar-color: color-mix(in srgb, var(--bolt-elements-textPrimary), transparent 50%) transparent;
+}
